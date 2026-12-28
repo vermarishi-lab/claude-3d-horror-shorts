@@ -8,7 +8,7 @@ For YouTube Shorts, Instagram Reels and TikTok, and as landscape films for YouTu
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-ffd21f"></a>
 <img alt="Claude skill" src="https://img.shields.io/badge/Claude-skill-c4161c">
 <img alt="three.js" src="https://img.shields.io/badge/made_with-three.js-111">
-<br><a href="#हिंदी-में">हिंदी में पढ़ो</a>
+<br><a href="#हिंदी-में">हिंदी में देखो और पढ़ो</a>
 </p>
 
 <p align="center"><a href="https://vermarishi-lab.github.io/claude-3d-horror-shorts/"><img alt="The Salt Line: an old hand strews salt, grandmother gives a warning, two feet stand in the light under a door, the salt is brushed away, she stands behind the boy, the door opens" src="docs/media/stills.jpg" width="900"></a></p>
@@ -127,6 +127,10 @@ New places, costumes, languages, sounds under CC0, repairs: all welcome as a pul
 ## हिंदी में
 
 **एक लाइन की कहानी दो, तैयार 3D हॉरर शॉर्ट लो।** यह Claude का मुफ़्त skill है। कहानी, किरदार, आवाज़, चलते होंठ, कैप्शन, साउंड, कवर, टाइटल और टैग, सब बनता है: YouTube Shorts, Instagram Reels और लंबी YouTube फ़िल्म के लिए।
+
+नमूना, "नमक की लकीर", 43 सेकंड (मुफ़्त हिंदी आवाज़ के साथ):
+
+https://github.com/user-attachments/assets/e85d033e-90f9-400b-a090-8ee2f8b14baf
 
 1. **इंस्टॉल:** `npx skills add vermarishi-lab/claude-3d-horror-shorts` (या ZIP डाउनलोड करके `skills/horror-shorts` फ़ोल्डर को `~/.claude/skills/` में रखो)। साथ में Node.js, Python, ffmpeg और Chrome चाहिए।
 2. **बोलो:** Claude Code में लिखो `/horror-shorts दादी हर रात अपने ही दरवाज़े पर नमक की लकीर खींचती थी`।
