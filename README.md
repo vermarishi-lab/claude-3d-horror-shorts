@@ -13,9 +13,9 @@ For YouTube Shorts, Instagram Reels and TikTok, and as landscape films for YouTu
 
 <p align="center"><a href="https://vermarishi-lab.github.io/claude-3d-horror-shorts/"><img alt="The Salt Line: an old hand strews salt, grandmother gives a warning, two feet stand in the light under a door, the salt is brushed away, she stands behind the boy, the door opens" src="docs/media/stills.jpg" width="900"></a></p>
 
-**The Salt Line**, 37 seconds, is the example that comes with the skill. Every picture is real 3D, drawn by code in your own browser. No AI video, no AI images, so the same person looks the same in every shot. The voice in this clip is the free offline voice; the sound effects were made with ElevenLabs.
+**The Salt Line**, 43 seconds, is the example that comes with the skill. Every picture is real 3D, drawn by code in your own browser. No AI video, no AI images, so the same person looks the same in every shot. The voices and sound effects in this clip were made with ElevenLabs, which works with your own key. The skill also has a free offline voice: [hear the same story with it](https://vermarishi-lab.github.io/claude-3d-horror-shorts/#voice).
 
-https://github.com/user-attachments/assets/d41520f0-0e33-486e-91f3-4af1c354dfca
+https://github.com/user-attachments/assets/4378aeea-0f4d-4be9-98f7-7067a7e5a33b
 
 You make your own with one line:
 
@@ -93,7 +93,7 @@ More in [ENGINE.md](skills/horror-shorts/references/ENGINE.md).
 
 The skill is free, for paid videos too. With the free voice and the built-in stand-in sounds a short costs nothing but electricity. With ElevenLabs you pay ElevenLabs: The Salt Line has 413 characters of text, and its 21 sound effects take 144 seconds, which is about 5,760 credits through the API (40 for a second, December 2026). The tools tell you the cost before they spend anything, and a sound is paid for only once. If your videos earn money, look at which ElevenLabs plan allows that.
 
-On a Windows desktop PC with an NVIDIA card the 37 seconds took 35 seconds to render. Without a graphics card it works, but expect it to be many times slower. It was made and tested on Windows 11; the tools are plain Node.js, Python and ffmpeg and should run on macOS and Linux. If something does not, please [open an issue](https://github.com/vermarishi-lab/claude-3d-horror-shorts/issues).
+On a Windows desktop PC with an NVIDIA card the 43 seconds took 30 seconds to render, in four pieces at once (`--parts 4`). Without a graphics card it works, but expect it to be many times slower. It was made and tested on Windows 11; the tools are plain Node.js, Python and ffmpeg and should run on macOS and Linux. If something does not, please [open an issue](https://github.com/vermarishi-lab/claude-3d-horror-shorts/issues).
 
 ## Free and Pro
 
