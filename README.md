@@ -128,9 +128,9 @@ New places, costumes, languages, sounds under CC0, repairs: all welcome as a pul
 
 **एक लाइन की कहानी दो, तैयार 3D हॉरर शॉर्ट लो।** यह Claude का मुफ़्त skill है। कहानी, किरदार, आवाज़, चलते होंठ, कैप्शन, साउंड, कवर, टाइटल और टैग, सब बनता है: YouTube Shorts, Instagram Reels और लंबी YouTube फ़िल्म के लिए।
 
-नमूना, "नमक की लकीर", 43 सेकंड (मुफ़्त हिंदी आवाज़ के साथ):
+नमूना, "नमक की लकीर", 45 सेकंड, ElevenLabs की आवाज़ों के साथ। skill की मुफ़्त आवाज़ कैसी लगती है, वह [वेब पेज पर सुनो](https://vermarishi-lab.github.io/claude-3d-horror-shorts/#hindi)।
 
-https://github.com/user-attachments/assets/e85d033e-90f9-400b-a090-8ee2f8b14baf
+https://github.com/user-attachments/assets/499fa3ac-e768-4821-bc78-2011282389e3
 
 1. **इंस्टॉल:** `npx skills add vermarishi-lab/claude-3d-horror-shorts` (या ZIP डाउनलोड करके `skills/horror-shorts` फ़ोल्डर को `~/.claude/skills/` में रखो)। साथ में Node.js, Python, ffmpeg और Chrome चाहिए।
 2. **बोलो:** Claude Code में लिखो `/horror-shorts दादी हर रात अपने ही दरवाज़े पर नमक की लकीर खींचती थी`।
