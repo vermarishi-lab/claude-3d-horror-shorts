@@ -8,14 +8,16 @@ For YouTube Shorts, Instagram Reels and TikTok, and as landscape films for YouTu
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-ffd21f"></a>
 <img alt="Claude skill" src="https://img.shields.io/badge/Claude-skill-c4161c">
 <img alt="three.js" src="https://img.shields.io/badge/made_with-three.js-111">
-<a href="#हिंदी-में"><img alt="हिंदी" src="https://img.shields.io/badge/हिंदी-में_पढ़ो-1f5a4a"></a>
+<br><a href="#हिंदी-में">हिंदी में पढ़ो</a>
 </p>
 
-<!-- demo -->
 <p align="center"><a href="https://vermarishi-lab.github.io/claude-3d-horror-shorts/"><img alt="The Salt Line: an old hand strews salt, grandmother gives a warning, two feet stand in the light under a door, the salt is brushed away, she stands behind the boy, the door opens" src="docs/media/stills.jpg" width="900"></a></p>
-<!-- /demo -->
 
 **The Salt Line**, 37 seconds, is the example that comes with the skill. Every picture is real 3D, drawn by code in your own browser. No AI video, no AI images, so the same person looks the same in every shot. The voice in this clip is the free offline voice; the sound effects were made with ElevenLabs.
+
+https://github.com/user-attachments/assets/d41520f0-0e33-486e-91f3-4af1c354dfca
+
+You make your own with one line:
 
 ```
 /horror-shorts every night my grandmother draws a line of salt across her own door
