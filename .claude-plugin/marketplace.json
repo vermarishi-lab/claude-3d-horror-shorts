@@ -1,0 +1,33 @@
+{
+  "name": "claude-3d-horror-shorts",
+  "description": "3D horror shorts made with Claude",
+  "owner": {
+    "name": "vermarishi-lab",
+    "url": "https://github.com/vermarishi-lab"
+  },
+  "plugins": [
+    {
+      "name": "horror-shorts",
+      "source": "./",
+      "description": "Turns a story idea into a finished 3D horror short for YouTube Shorts, Instagram Reels and TikTok: script, sculpted characters, lip sync, captions, sound, cover, titles. Made with three.js, in English, Hindi and other languages.",
+      "homepage": "https://vermarishi-lab.github.io/claude-3d-horror-shorts/",
+      "license": "MIT",
+      "keywords": [
+        "horror",
+        "horror-story",
+        "shorts",
+        "reels",
+        "youtube-shorts",
+        "instagram-reels",
+        "tiktok",
+        "threejs",
+        "3d-animation",
+        "video",
+        "storytelling",
+        "hindi",
+        "elevenlabs"
+      ],
+      "category": "media"
+    }
+  ]
+}

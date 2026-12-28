@@ -1,0 +1,13 @@
+node_modules/
+build/
+out/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+# sounds and voices made with your own account do not belong into a public repository
+skills/horror-shorts/template/audio/sfx/*.mp3
+skills/horror-shorts/template/audio/sfx/*.wav
+skills/horror-shorts/template/audio/takes/
+skills/horror-shorts/template/audio/lines/

@@ -1,0 +1,8 @@
+name: Idea or wish
+description: A place, a character, a language, a tool that is missing
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What should it do, and for what kind of story? }
+    validations: { required: true }

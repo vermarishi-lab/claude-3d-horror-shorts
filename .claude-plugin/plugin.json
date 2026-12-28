@@ -1,0 +1,28 @@
+{
+  "name": "horror-shorts",
+  "displayName": "3D Horror Shorts",
+  "version": "1.0.0",
+  "description": "Turns a story idea into a finished 3D horror short for YouTube Shorts, Instagram Reels and TikTok: script, sculpted characters, lip sync, captions, sound, cover, titles. Made with three.js, in English, Hindi and other languages.",
+  "author": {
+    "name": "vermarishi-lab",
+    "url": "https://github.com/vermarishi-lab"
+  },
+  "homepage": "https://vermarishi-lab.github.io/claude-3d-horror-shorts/",
+  "repository": "https://github.com/vermarishi-lab/claude-3d-horror-shorts",
+  "license": "MIT",
+  "keywords": [
+    "horror",
+    "horror-story",
+    "shorts",
+    "reels",
+    "youtube-shorts",
+    "instagram-reels",
+    "tiktok",
+    "threejs",
+    "3d-animation",
+    "video",
+    "storytelling",
+    "hindi",
+    "elevenlabs"
+  ]
+}

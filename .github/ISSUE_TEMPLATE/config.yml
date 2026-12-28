@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Story guide
+    url: https://github.com/vermarishi-lab/claude-3d-horror-shorts/blob/main/skills/horror-shorts/references/STORY_GUIDE.md
+    about: Hooks, the shape of a story, how a ghost is held back, ten ideas to start with

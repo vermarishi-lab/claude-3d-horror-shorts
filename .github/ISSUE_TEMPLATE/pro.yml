@@ -1,0 +1,11 @@
+name: Pro pack
+description: A question about the paid pack, or tell me when the checkout opens
+labels: [pro]
+title: "Pro pack: "
+body:
+  - type: markdown
+    attributes: { value: "Everybody can read this. Please do not write your address, e-mail or payment details here." }
+  - type: textarea
+    id: what
+    attributes: { label: Your question, placeholder: "Please tell me when the checkout is open." }
+    validations: { required: true }

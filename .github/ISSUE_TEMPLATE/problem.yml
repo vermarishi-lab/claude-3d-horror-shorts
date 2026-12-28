@@ -1,0 +1,21 @@
+name: Something does not work
+description: An error, an ugly picture, a missing file
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The command you ran and the last lines it printed. Please take out your user name and every key.
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options: [Windows, macOS, Linux]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "node --version, python --version, ffmpeg -version, graphics card"

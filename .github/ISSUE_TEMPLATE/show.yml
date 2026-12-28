@@ -1,0 +1,14 @@
+name: Show your short
+description: You made one? Let the others see it
+labels: [showcase]
+title: "Showcase: "
+body:
+  - type: input
+    id: link
+    attributes: { label: Link to the video }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it about, and what did you change?
+      description: Language, voice, new characters or places. If you like, say whether it may be shown in the README.
