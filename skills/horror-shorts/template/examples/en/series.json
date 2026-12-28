@@ -1,0 +1,32 @@
+{
+ "series": "The Salt Line",
+ "lang": "en",
+ "channel": "Your Channel",
+ "yt": "@yourchannel",
+ "insta": "@yourhandle",
+ "total": 1,
+ "films": [{ "parts": ["p1"], "title": "A horror story", "outro": "x1" }],
+ "speakers": {
+  "me": { "name": "Narrator", "color": "#FFF3DC", "voice": "am_onyx", "speed": 0.87, "pitch": 0.96 },
+  "grandma": { "name": "Grandmother", "color": "#9BE3B4", "voice": "bf_emma", "speed": 0.82, "pitch": 0.90 }
+ },
+ "plants": [{ "what": "the salt", "plant": "p1.2", "payoff": "p1.9" }],
+ "parts": {
+  "p1": { "part": 1, "title": "The Salt Line", "end": "", "lines": [
+    { "who": "me", "text": "Every night, my grandmother drew a line of salt across her own door.", "hot": ["salt"], "warm": ["grandmother"], "gap": 0.45 },
+    { "who": "grandma", "text": "Whatever you hear… never move the salt.", "hot": ["never", "salt"], "gap": 0.65 },
+    { "who": "me", "text": "I thought it kept something out.", "hot": ["out"], "gap": 0.7, "hcard": 3.0 },
+    { "who": "me", "text": "Then one night… I heard her crying inside.", "hot": ["crying"], "warm": ["night"], "gap": 0.5 },
+    { "who": "grandma", "fx": "door", "text": "Open the door, child… it is so cold in here.", "hot": ["cold"], "warm": ["door"], "gap": 0.7 },
+    { "who": "me", "text": "So I brushed the salt away.", "hot": ["salt"], "gap": 0.6 },
+    { "who": "me", "text": "The crying… stopped.", "hot": ["stopped"], "gap": 1.5 },
+    { "who": "grandma", "text": "Child… who are you talking to?", "hot": ["who"], "gap": 0.7 },
+    { "who": "me", "text": "My grandmother… was standing behind me.", "hot": ["behind"], "gap": 0.7 },
+    { "who": "me", "text": "Then who… was inside?", "hot": ["inside"], "gap": 2.1 },
+    { "who": "me", "cta": true, "text": "Follow for the next story… and never move the salt.", "warm": ["Follow"], "hot": ["never", "salt"], "gap": 0.3 }
+  ] },
+  "x1": { "part": 0, "title": "The end of the film", "end": "", "lines": [
+    { "who": "me", "cta": true, "keep": true, "text": "Subscribe for the next story… and never move the salt.", "warm": ["Subscribe"], "hot": ["never", "salt"], "gap": 0.3 }
+  ] }
+ }
+}

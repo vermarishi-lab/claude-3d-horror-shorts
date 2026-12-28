@@ -1,0 +1,28 @@
+# The Salt Line. The house is loud while nothing is wrong, and dead quiet when it is.
+bed amb_dusk    0             @outside      -24  in=.3
+bed amb_night   @outside      @hand.e       -25
+bed amb_room    @outside      @hand.e       -32
+go  @salt+.05        grain    -10  len=3.0 fade=.5
+hit @doorstep*.45    bangles  -13
+hit 1.s-.25          temple   -20  rev=.4
+hit @outside*.55     owl      -14  rev=.4
+go  @crying+.05      sob      -13  len=5.0 fade=.8 lp=900
+go  @listen+.1       breath   -18  len=1.6 fade=.4
+go  @voice           rumble   -16  len=4.5 fade=1 duck
+hit 4.s-.30          cot      -17  lp=1400
+go  @hand+.10        grain    -7   len=1.3 fade=.3
+hit @hand*.55        flour    -9
+hit @silence+.06     impact   -13  lp=160
+go  @silence*.42     heart    -11  len=2.4 fade=.5 lp=300
+go  @silence*.55     anklets  -21  len=2.2 fade=.3 lp=3000
+hit 7.s-.16          impact   -10  lp=220
+hit @behind*.30      gasp     -19
+go  @turn            rumble   -14  len=9 fade=1.5 duck
+hit @turn*.80        latch    -9   rev=.3
+go  @opens+.35       door_creak -8 len=2.6 fade=.3
+go  @opens*.45       riser    -16  skip=3.6
+hit @face+.05        sting    1
+hit @face+.05        impact   -1
+bed amb_night   @cta          @cta.e        -27
+go  @cta             rumble   -18  len=4 fade=1.4 duck
+hit @cta*.90         grain    -20  len=.6
