@@ -40,7 +40,7 @@ or by hand: download this repository as a ZIP and copy the folder `skills/horror
 
 You also need [Node.js](https://nodejs.org) 18 or newer, [Python](https://www.python.org/downloads/) 3.9 or newer (3.10 to 3.13 for the free voice), [ffmpeg](https://ffmpeg.org/download.html) and Google Chrome or Edge. Claude checks this for you and says what is missing. It works in Claude Code (terminal, desktop app, editor), because the pictures are drawn on your computer; the claude.ai website alone is not enough.
 
-Then say what you want:
+Then say what you want in your own words, or start with `/horror-shorts` (installed as a plugin: `/horror-shorts:horror-shorts`):
 
 - "Make a horror short about a well that calls names."
 - "Write three hooks for a ghost story in a school."
@@ -91,7 +91,7 @@ More in [ENGINE.md](skills/horror-shorts/references/ENGINE.md).
 
 ## What it costs
 
-The skill is free, for paid videos too. With the free voice and the built-in stand-in sounds a short costs nothing but electricity. With ElevenLabs you pay ElevenLabs: The Salt Line has 413 characters of text, and all 65 sound effects together take about 600 credits, once.
+The skill is free, for paid videos too. With the free voice and the built-in stand-in sounds a short costs nothing but electricity. With ElevenLabs you pay ElevenLabs: The Salt Line has 413 characters of text, and its 21 sound effects take 144 seconds, which is about 5,760 credits through the API (40 for a second, December 2026). The tools tell you the cost before they spend anything, and a sound is paid for only once. If your videos earn money, look at which ElevenLabs plan allows that.
 
 On a Windows desktop PC with an NVIDIA card the 37 seconds took 35 seconds to render. Without a graphics card it works, but expect it to be many times slower. It was made and tested on Windows 11; the tools are plain Node.js, Python and ffmpeg and should run on macOS and Linux. If something does not, please [open an issue](https://github.com/vermarishi-lab/claude-3d-horror-shorts/issues).
 

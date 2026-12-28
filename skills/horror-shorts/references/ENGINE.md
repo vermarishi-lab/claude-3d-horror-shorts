@@ -31,7 +31,7 @@ All commands are started from the project folder. `python` may be called `python
 | `python tools/check_script.py [p1]` | hook, length, sentence length, last line, every spoken number, plants |
 | `python tools/plan.py p1v p1h` | puts the lines in time: `timing.json`, `vo.wav` |
 | `python tools/voice_free.py`, `voice_api.py`, `voice.py` | voices, section 8 |
-| `python tools/make_sfx.py list / free / api` | sounds, section 8 |
+| `python tools/make_sfx.py list / free / cost / api` | sounds, section 8 |
 | `python tools/mix.py p1v` | voice and effects, about -14.5 LUFS, no peak above -1.5 dB |
 | `python tools/finish.py p1v out.mp4` | sound under the picture, contact sheet, checks for black, frozen and silent places |
 | `python tools/film.py 1`, `cover.py`, `posts.py`, `phone.py` | film, covers, texts, a small copy for a phone |
@@ -180,7 +180,7 @@ Three layers are enough: the place (`bed`), the things people touch, and one sho
 
 **Free voice** (Kokoro, Apache 2.0, runs offline): `python tools/voice_free.py download` once, then `python tools/voice_free.py p1`, single lines with `--only 2,4`. `voice`, `speed` and `pitch` stand with the speaker in `series.json`; the names of the voices are in the head of the tool. It reads well but does not act: short sentences and `…` help it.
 
-**ElevenLabs with a key**: the user sets `ELEVENLABS_API_KEY`, chooses a voice (`python tools/voice_api.py voices`) and puts its id into `voice_id` of the speaker. `cost p1` counts the characters, `p1` speaks the lines that are missing and saves the exact time of every word. Acting goes into `say`: `[whispers]`, `[low tense voice]`, `[trembling voice]`, `[childlike voice, slow, cold and empty]`, `[ancient, slow, raspy whisper]`.
+**ElevenLabs with a key**: the user sets `ELEVENLABS_API_KEY`, chooses a voice (`python tools/voice_api.py voices`) and puts its id into `voice_id` of the speaker. `cost p1` counts the characters, `p1 --yes` speaks the lines that are missing and saves the exact time of every word. Acting goes into `say`: `[whispers]`, `[low tense voice]`, `[trembling voice]`, `[childlike voice, slow, cold and empty]`, `[ancient, slow, raspy whisper]`.
 
 **ElevenLabs connector, website, or a person with a microphone**: one long take per speaker keeps the acting together.
 
@@ -191,7 +191,7 @@ Three layers are enough: the place (`bed`), the things people touch, and one sho
 
 With the ElevenLabs connector in Claude: first `estimate_only: true`, one take per call, never repeat a call as a retry, because every call is charged.
 
-**Effects**: `python tools/make_sfx.py list` shows which sounds the lists use and which are missing, `free` fills the gaps with simple stand-ins made by code, `api` makes the real ones with the user's key (all 65: about 600 credits). The finished ElevenLabs files are not in this repository because their terms allow them inside a film, not as single files to hand on. Any other sound works as well, CC0 libraries or a phone recording: `audio/sfx/<name>.mp3` or `.wav`.
+**Effects**: `python tools/make_sfx.py list` shows which sounds the lists use and which are missing, `free` fills the gaps with simple stand-ins made by code, `cost` counts what the real ones would cost, `api --yes` makes them with the user's key. ElevenLabs takes 40 credits for a second of sound: 5,760 for the 21 sounds of The Salt Line, 15,280 for all 65, once. Through the ElevenLabs connector in Claude it was much cheaper when we tried it (December 2026, 10 credits for a sound of 6 seconds): ask it for an estimate, save the answer of the finished run as a file and use `fetch`. The finished ElevenLabs files are not in this repository because their terms allow them inside a film, not as single files to hand on. Any other sound works as well, CC0 libraries or a phone recording: `audio/sfx/<name>.mp3` or `.wav`.
 
 `python tools/sfx_sheet.py` measures and draws all sounds, for whoever cannot listen.
 

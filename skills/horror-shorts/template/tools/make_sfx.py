@@ -2,7 +2,8 @@
 
   python tools/make_sfx.py list [names]       which sounds are there, and the prompts of those that are not
   python tools/make_sfx.py free [names]       simple stand-ins made by code: costs nothing, good enough to cut a film with
-  python tools/make_sfx.py api [names]        real ones from ElevenLabs with your own key in ELEVENLABS_API_KEY (all 65: about 600 credits)
+  python tools/make_sfx.py cost [names]       what the real ones would cost. ElevenLabs takes 40 credits for every second of sound
+  python tools/make_sfx.py api [names] --yes  makes the real ones with your own key in ELEVENLABS_API_KEY. Without --yes it only says what it would cost
   python tools/make_sfx.py fetch answer.json  downloads finished sounds from a saved answer of the ElevenLabs connector (creative_get_flow_run_status)
 
 Without names it takes every sound that sound/*.txt uses and that is not there yet; "all" takes all 65. A real sound is never replaced by a stand-in.
@@ -108,13 +109,15 @@ def fetch(answer):
 
 
 if __name__ == "__main__":
-    how, names = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
+    yes = "--yes" in sys.argv; A = [a for a in sys.argv[1:] if a != "--yes"]; how, names = (A[0] if A else ""), A[1:]
     if how == "fetch" and names: fetch(names[0]); sys.exit()
-    if how not in ("list", "free", "api"): sys.exit(__doc__)
+    if how not in ("list", "free", "cost", "api"): sys.exit(__doc__)
     want = list(REC) if names == ["all"] else names or used(); odd = [n for n in want if n not in REC]
     if odd: print("not in recipes.json, make these yourself or add a prompt:", ", ".join(odd))
     want = [n for n in want if n in REC]
     if how == "list":
         for n in want: print(f"{'there    ' + have(n) if have(n) else 'MISSING'}  {n:12s} {REC[n]['seconds']:>2} s{' loop' if REC[n].get('loop') else ''}   {REC[n]['prompt']}")
     elif how == "free": free([n for n in want if not have(n)] or [])
-    else: todo = [n for n in want if not (have(n) or "").endswith("mp3")]; print(len(todo), "sounds to make"); api(todo)
+    else:
+        todo = [n for n in want if not (have(n) or "").endswith("mp3")]; sec = sum(REC[n]["seconds"] for n in todo); print(f"{len(todo)} sounds to make, {sec} seconds, about {sec * 40} ElevenLabs credits (40 for a second, December 2026)")
+        if how == "api" and todo: api(todo) if yes else print("add --yes to make them:  python tools/make_sfx.py api", *names, "--yes")

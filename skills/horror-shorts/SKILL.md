@@ -42,7 +42,7 @@ Read before you start:
 7. **Voice.** Ask which one the user wants (table below), make it, run `plan.py` again. All timing comes from here.
 8. **Shots.** Write `src/p1.js`: about two shots per spoken line, a cut every 2 to 2.5 seconds, every end tied to a word, never to a typed second.
 9. **Look.** `node render.mjs p1v shots build/p1v/look`, then `python tools/sheet.py build/p1v/look build/p1v/look.jpg 7 280`. Open the picture, fix, repeat. Then `node tools/check_shots.mjs p1v`. Most of the quality comes from this loop: see "How to look" below.
-10. **Sound.** Write `sound/p1.txt`. `python tools/make_sfx.py free` makes simple stand-ins, `python tools/make_sfx.py api` real effects with the user's ElevenLabs key (ask first, it costs credits). Then `python tools/mix.py p1v`.
+10. **Sound.** Write `sound/p1.txt`. `python tools/make_sfx.py free` makes simple stand-ins, `python tools/make_sfx.py api --yes` real effects with the user's ElevenLabs key. They cost credits: show the user what `make_sfx.py cost` says and wait for a yes. Then `python tools/mix.py p1v`.
 11. **Cover and texts.** Write the entry in `src/covers.js` and `posts.json`.
 12. **Everything in one go.** `node make.mjs p1v` renders, mixes, joins and checks: `out/shorts/part_1.mp4`, `out/covers/part_1.jpg` and `out/post/index.html`, a page with title, caption, description and tags and a copy button for each. Look at `build/p1v/sheet.jpg` and at every CHECK line it prints. Run long renders in the background.
 13. **Deliver.** Give the user the path of the video. Say what you could not check: you cannot hear it, so ask them to listen once with sound before posting. Never upload or post anything unless they ask for it.
@@ -54,7 +54,7 @@ Read before you start:
 | Voice | What it needs | How |
 |---|---|---|
 | Free, on this computer | 340 MB once, Python 3.10 to 3.13, no key, English and Hindi | `python -m pip install -r requirements-voice.txt`, `python tools/voice_free.py download`, `python tools/voice_free.py p1` |
-| ElevenLabs with a key | the user's key in `ELEVENLABS_API_KEY`, any language, real acting, exact word times | `python tools/voice_api.py voices`, `cost p1`, then `p1` |
+| ElevenLabs with a key | the user's key in `ELEVENLABS_API_KEY`, any language, real acting, exact word times | `python tools/voice_api.py voices`, `cost p1`, then `p1 --yes` |
 | ElevenLabs connector, website or a long recording | one take per speaker; Whisper cuts it into lines (1.6 GB once) | `python tools/voice.py text me_p1`, `cut`, `check` |
 | The user's own voice | one file per line | `audio/lines/p1.00.wav`, `p1.01.wav` … |
 

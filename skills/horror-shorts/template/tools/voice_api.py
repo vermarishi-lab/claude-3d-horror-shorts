@@ -2,8 +2,8 @@
 
   python tools/voice_api.py voices [word ...]     the voices of your account to choose from: name, id, description
   python tools/voice_api.py cost p1 [p2 ...]      how many characters that would be. Asks nobody, costs nothing
-  python tools/voice_api.py p1 [p2 ...]           speaks every line that has no file yet, so nothing is paid for twice
-  python tools/voice_api.py p1 --only 2,4         speaks these lines again
+  python tools/voice_api.py p1 [p2 ...] --yes     speaks every line that has no file yet, so nothing is paid for twice. Without --yes it only counts
+  python tools/voice_api.py p1 --only 2,4 --yes   speaks these lines again
 
 The key is read from the environment variable ELEVENLABS_API_KEY and is never written anywhere.
 Who speaks stands in series.json: "speakers": {"grandma": {"voice_id": "...", "settings": {"stability": 0.4, "speed": 0.95}}}   (settings may be left out)
@@ -51,7 +51,7 @@ def speak(todo):
 
 
 if __name__ == "__main__":
-    A = sys.argv[1:]; only = set(map(int, A.pop(A.index("--only") + 1).split(","))) if "--only" in A else None; A = [a for a in A if a != "--only"]
+    yes = "--yes" in sys.argv; A = [a for a in sys.argv[1:] if a != "--yes"]; only = set(map(int, A.pop(A.index("--only") + 1).split(","))) if "--only" in A else None; A = [a for a in A if a != "--only"]
     if not A: sys.exit(__doc__)
     if A[0] == "voices":
         for v in ask("/v1/voices")["voices"]:
@@ -62,4 +62,5 @@ if __name__ == "__main__":
         for w in sorted({w for w, _ in n}): print(f"{w:12s} {sum(1 for a, _ in n if a == w):3d} lines {sum(c for a, c in n if a == w):6d} characters")
         print(f"together     {len(n):3d} lines {sum(c for _, c in n):6d} characters with {MODEL}")
     else:
-        todo = list(lines(A, only)); print(len(todo), "lines to speak"); speak(todo)
+        todo = list(lines(A, only)); print(f"{len(todo)} lines to speak, {sum(len(x.get('say', x['text'])) for _, _, x in todo)} characters with {MODEL}")
+        if todo: speak(todo) if yes else print("add --yes to make them:  python tools/voice_api.py", *A, *(["--only", ",".join(map(str, sorted(only)))] if only else []), "--yes")
