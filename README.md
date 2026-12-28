@@ -137,7 +137,7 @@ https://github.com/user-attachments/assets/499fa3ac-e768-4821-bc78-2011282389e3
 3. **आवाज़:** मुफ़्त हिंदी आवाज़ आपके कंप्यूटर पर ही बनती है। असली अभिनय चाहिए तो अपनी ElevenLabs key या अपनी रिकॉर्डिंग लगाओ।
 4. **कहानी कैसे लिखें:** पूरी गाइड हिंदी में है: [STORY_GUIDE_HI.md](skills/horror-shorts/references/STORY_GUIDE_HI.md)।
 
-MIT लाइसेंस है: वीडियो से कमाओ, कोड बदलो, दूसरों को दो। बस कोड आगे देते समय लाइसेंस की फ़ाइलें साथ रखो। ज़्यादा किरदार, ज़्यादा जगहें और नया चेहरा बनाने का औज़ार [Pro पैक](https://vermarishi-lab.github.io/claude-3d-horror-shorts/#plans) में है। सवाल हिंदी में भी [यहाँ](https://github.com/vermarishi-lab/claude-3d-horror-shorts/issues) पूछ सकते हो।
+MIT लाइसेंस है: वीडियो से कमाओ, कोड बदलो, दूसरों को दो। बस कोड आगे देते समय लाइसेंस की फ़ाइलें साथ रखो। ज़्यादा किरदार, ज़्यादा जगहें और नया चेहरा बनाने का औज़ार [Pro पैक](https://vermarishi-lab.github.io/claude-3d-horror-shorts/hi/#pro) में है। सवाल हिंदी में भी [यहाँ](https://github.com/vermarishi-lab/claude-3d-horror-shorts/issues) पूछ सकते हो।
 
 ## Licence and thanks
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>धन्यवाद | 3D Horror Shorts Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b070d">
+<link rel="icon" type="image/png" href="../media/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">3D Horror <b>Shorts</b></a></header>
+<main class="text">
+<div id="got" hidden>
+<h1>धन्यवाद! यह रही आपकी फ़ाइल</h1>
+<p>यह Pro पैक की ZIP है, 85 MB। लिंक सिर्फ़ आपके लिए है, किसी और को मत देना।</p>
+<div class="row"><a class="btn" id="zip" href="#">ZIP डाउनलोड करो</a></div>
+<h2>फ़ोन पर हो?</h2>
+<p>ZIP कंप्यूटर पर चाहिए। इसलिए यह पेज अभी अपने पास भेज लो, फिर कंप्यूटर पर खोलो:</p>
+<div class="row"><a class="btn quiet" id="wa" href="#">WhatsApp पर भेजो</a><a class="btn quiet" id="mail" href="#">ईमेल पर भेजो</a><button type="button" class="btn quiet" id="copy" data-copy="लिंक कॉपी करो" data-text="">लिंक कॉपी करो</button></div>
+<h2>कंप्यूटर पर तीन कदम</h2>
+<ol>
+<li>मुफ़्त skill लगाओ, अगर पहले से नहीं है:<div class="cmd"><code>npx skills add vermarishi-lab/claude-3d-horror-shorts</code><button type="button" data-copy="कॉपी">कॉपी</button></div></li>
+<li>ZIP खोलो और <b>skills/horror-shorts-pro</b> फ़ोल्डर को यहाँ कॉपी करो:<br>Windows: <b>C:\Users\आपका नाम\.claude\skills\</b><br>Mac और Linux: <b>~/.claude/skills/</b></li>
+<li>Claude Code में लिखो, जैसे:<div class="cmd"><code>स्कूल वाली हॉरर शॉर्ट बनाओ, तीन बच्चे, Pro पैक इस्तेमाल करो</code><button type="button" data-copy="कॉपी">कॉपी</button></div></li>
+</ol>
+<p class="note">पेमेंट की रसीद संभालकर रखो। लिंक खो जाए या पैसे वापस चाहिए (14 दिन के अंदर), तो रसीद के साथ लिख देना। <span data-email></span></p>
+<p class="note" lang="en">In English: this is your ZIP. Open this page on your computer, download it, and copy the folder skills/horror-shorts-pro to the .claude/skills folder in your home folder. READ_ME_FIRST.txt in the ZIP explains the rest.</p>
+</div>
+<div id="lost">
+<h1>फ़ाइल का लिंक यहाँ नहीं है</h1>
+<p>यह पेज पेमेंट के बाद अपने आप खुलता है और तब यहाँ डाउनलोड का बटन होता है।</p>
+<p>पैसे दे चुके हो? पेमेंट की रसीद के साथ लिख दो, लिंक दोबारा मिल जाएगा। <span data-email></span></p>
+<p><a href="./">ख़रीदने वाले पेज पर जाओ</a></p>
+</div>
+</main>
+<footer><nav aria-label="नियम"><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a><a href="../refunds.html">Refunds</a></nav><p>Copyright 2026 vermarishi-lab.</p></footer>
+<script src="../shop.js"></script>
+<script>
+// The payment service sends the buyer here with ?f=<id of the file>. Only the id whose fingerprint stands in shop.js is accepted,
+// so nobody can use this page to hand out other files, and the id cannot be read out of the public code.
+(async () => {
+  const id = new URLSearchParams(location.search).get('f') || ''; if (!id || !window.SHOP.file) return;
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (h !== window.SHOP.file) return;
+  const page = location.origin + location.pathname + '?f=' + encodeURIComponent(id), $ = i => document.getElementById(i);
+  $('zip').href = `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent('Horror Shorts Pro पैक, कंप्यूटर पर खोलो: ' + page);
+  $('mail').href = 'mailto:?subject=' + encodeURIComponent('Horror Shorts Pro पैक') + '&body=' + encodeURIComponent('कंप्यूटर पर खोलो: ' + page); $('copy').dataset.text = page;
+  history.replaceState(null, '', page); $('lost').hidden = true; $('got').hidden = false;
+})();
+</script>
+</body>
+</html>
