@@ -29,7 +29,7 @@ You make your own with one line:
 npx skills add vermarishi-lab/claude-3d-horror-shorts
 ```
 
-or as a plugin, inside Claude Code:
+(this line needs [Git](https://git-scm.com/downloads) and Node.js) or as a plugin, inside Claude Code:
 
 ```
 /plugin marketplace add vermarishi-lab/claude-3d-horror-shorts
@@ -132,7 +132,7 @@ New places, costumes, languages, sounds under CC0, repairs: all welcome as a pul
 
 https://github.com/user-attachments/assets/499fa3ac-e768-4821-bc78-2011282389e3
 
-1. **इंस्टॉल:** `npx skills add vermarishi-lab/claude-3d-horror-shorts` (या ZIP डाउनलोड करके `skills/horror-shorts` फ़ोल्डर को `~/.claude/skills/` में रखो)। साथ में Node.js, Python, ffmpeg और Chrome चाहिए।
+1. **इंस्टॉल:** `npx skills add vermarishi-lab/claude-3d-horror-shorts` (या ZIP डाउनलोड करके `skills/horror-shorts` फ़ोल्डर को `~/.claude/skills/` में रखो)। साथ में Git, Node.js, Python, ffmpeg और Chrome चाहिए।
 2. **बोलो:** Claude Code में लिखो `/horror-shorts दादी हर रात अपने ही दरवाज़े पर नमक की लकीर खींचती थी`।
 3. **आवाज़:** मुफ़्त हिंदी आवाज़ आपके कंप्यूटर पर ही बनती है। असली अभिनय चाहिए तो अपनी ElevenLabs key या अपनी रिकॉर्डिंग लगाओ।
 4. **कहानी कैसे लिखें:** पूरी गाइड हिंदी में है: [STORY_GUIDE_HI.md](skills/horror-shorts/references/STORY_GUIDE_HI.md)।

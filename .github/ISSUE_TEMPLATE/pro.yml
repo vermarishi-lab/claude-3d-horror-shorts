@@ -1,5 +1,5 @@
 name: Pro pack
-description: A question about the paid pack, or a date for a live class
+description: A question about the paid plans
 labels: [pro]
 title: "Pro pack: "
 body:
@@ -7,5 +7,5 @@ body:
     attributes: { value: "Everybody can read this. Please do not write your address, e-mail or payment details here." }
   - type: textarea
     id: what
-    attributes: { label: Your question, placeholder: "I would like a live class. Weekday evenings are best for me." }
+    attributes: { label: Your question, placeholder: "What exactly is in the plan with the guide?" }
     validations: { required: true }
