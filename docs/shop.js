@@ -11,7 +11,7 @@ window.SHOP = window.SHOP || {
   upi: '41197976@ibl',
   from: '2027-01-01T00:00:00+05:30',
   email: '',
-  file: '',
+  file: '13af4288065ffead12c0e09958a3be0089a725b4ac7ef885f801de92f678fad9',
 };
 
 const S = window.SHOP, HI = document.documentElement.lang === 'hi', UPI = S.pro.india ? '' : S.upi || '', READY = Boolean(UPI || S.pro.india || S.pro.world);
