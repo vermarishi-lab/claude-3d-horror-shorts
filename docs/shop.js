@@ -1,47 +1,41 @@
-// The shop. Paste the checkout links and the support address here as soon as the payment accounts are open.
-// india = page that takes rupees (UPI, cards), world = page that takes dollars. While both links of a plan are empty,
-// its button says "Tell me when it opens" and leads to a GitHub issue; on the Hindi page it says that buying starts soon.
-// upi = the seller's own UPI ID, for selling by hand while the rupee links are empty: the buyer pays to it and gets the download link
-// as the answer to a message. The QR codes for it are media/upi-pro.svg and media/upi-studio.svg.
-// from = nothing is sold before this moment; until then the buttons name the day.
+// The shop: one paid pack. Paste the checkout links and the support address here as soon as the payment accounts are open.
+// india = page that takes rupees (UPI, cards), world = page that takes dollars. While nothing is open, the button on the English page says
+// "Tell me when it opens" and leads to a GitHub issue; on the Hindi page it says that buying starts soon.
+// upi = the seller's own UPI ID, for selling by hand while the rupee link is empty. A web page cannot see whether such a payment has arrived, so the
+// buyer sends the screenshot as a message and gets the download link as the answer. The QR code for it is media/upi-pro.svg.
+// self = lets the page open the download by itself after a 12-digit payment number was typed in. It believes every number. Empty = by hand.
+// from = nothing is sold before this moment; until then the button names the day. Empty = open now.
 // file = SHA-256 of the id of the pack's file. While it is empty nothing can be delivered, so the shop stays closed. The id itself never stands here: the payment service sends the buyer to hi/shukriya.html?f=<id>
 window.SHOP = window.SHOP || {
-  pro:    { india: '', world: '', rupees: '₹799',   dollars: '$15' },
-  studio: { india: '', world: '', rupees: '₹2,499', dollars: '$39' },
+  pro: { india: '', world: '', rupees: '₹799', dollars: '$15' },
   upi: '41197976@ibl',
-  from: '2027-01-01T00:00:00+05:30',
+  self: '',
+  from: '',
   email: '',
   file: '13af4288065ffead12c0e09958a3be0089a725b4ac7ef885f801de92f678fad9',
 };
 
-const S = window.SHOP, HI = document.documentElement.lang === 'hi', UPI = S.pro.india ? '' : S.upi || '', READY = Boolean(UPI || S.pro.india || S.pro.world);
-const SOON = READY && Date.now() < (Date.parse(S.from) || 0), OPEN = READY && !SOON && Boolean(S.file), all = q => document.querySelectorAll(q);
+const S = window.SHOP, P = S.pro, HI = document.documentElement.lang === 'hi', UPI = P.india ? '' : S.upi || '', READY = Boolean(UPI || P.india || P.world);
+const SOON = READY && Date.now() < (Date.parse(S.from) || 0), OPEN = READY && !SOON && Boolean(S.file), all = q => document.querySelectorAll(q), show = (q, yes) => { for (const e of all(q)) e.hidden = !yes; };
 
 if (OPEN) {
   for (const box of all('[data-shop]')) {
-    const plan = box.dataset.shop, p = S[plan], short = 'short' in box.dataset, out = [];
-    const btn = (href, text, quiet) => { const a = document.createElement('a'); a.className = quiet ? 'btn quiet' : 'btn'; a.href = href; a.textContent = text; a.dataset.pick = plan; return a; };
-    if (p.india) out.push(btn(p.india, short ? 'ख़रीदो' : HI ? `${p.rupees} में ख़रीदो` : `Buy in India, ${p.rupees}`));
-    else if (UPI) out.push(btn(HI ? '#upi' : `hi/?pack=${plan}#upi`, short ? 'ख़रीदो' : HI ? `${p.rupees} में ख़रीदो` : `Buy in India by UPI, ${p.rupees}`));
-    if (p.world && !short) out.push(btn(p.world, HI ? `भारत से बाहर, ${p.dollars}` : `Buy abroad, ${p.dollars}`, out.length > 0));
+    const short = 'short' in box.dataset, out = [], btn = (href, text, quiet) => { const a = document.createElement('a'); a.className = quiet ? 'btn quiet' : 'btn'; a.href = href; a.textContent = text; return a; };
+    if (P.india || UPI) out.push(btn(P.india || (HI ? '#upi' : 'hi/#upi'), short ? 'ख़रीदो' : HI ? `${P.rupees} में ख़रीदो` : `Buy in India${UPI ? ' by UPI' : ''}, ${P.rupees}`));
+    if (P.world && !short) out.push(btn(P.world, HI ? `भारत से बाहर, ${P.dollars}` : `Buy abroad, ${P.dollars}`, out.length > 0));
     if (out.length) box.replaceChildren(...out);
   }
-  document.documentElement.classList.add('open');
-  for (const e of all('[data-closed]')) e.hidden = true;
-  for (const e of all('[data-open]')) e.hidden = false;
-  if (UPI) { for (const e of all('[data-auto]')) e.hidden = true; for (const e of all('[data-upi]')) e.hidden = false; }
+  document.documentElement.classList.add('open'); show('[data-closed]', false); show('[data-open]', true);
+  if (UPI) { show('[data-auto]', false); show('[data-upi]', true); show('[data-hand]', !S.self); show('[data-self]', Boolean(S.self)); }
   const box = document.getElementById('upi');
   if (UPI && box) {
-    const pick = plan => {
-      for (const b of box.querySelectorAll('[data-plan]')) b.setAttribute('aria-pressed', String(b.dataset.plan === plan));
-      for (const e of box.querySelectorAll('[data-amount]')) e.textContent = S[plan].rupees;
-      for (const e of box.querySelectorAll('[data-word]')) e.textContent = plan.toUpperCase();
-      const q = box.querySelector('img'); q.src = `../media/upi-${plan}.svg`; q.alt = `${S[plan].rupees} भेजने का UPI QR`;
-    };
-    box.querySelector('code').textContent = UPI; pick(new URLSearchParams(location.search).get('pack') === 'studio' ? 'studio' : 'pro');
-    document.addEventListener('click', ev => { const b = ev.target.closest('[data-pick],[data-plan]'); if (b) pick(b.dataset.pick || b.dataset.plan); });
+    box.querySelector('code').textContent = UPI; const q = box.querySelector('img'); q.src = '../media/upi-pro.svg'; q.alt = `${P.rupees} भेजने का UPI QR`;
     const bar = document.querySelector('.bar'); if (bar) new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(box);
     if (location.hash === '#upi') { const go = () => box.scrollIntoView({ behavior: 'instant' }); go(); addEventListener('load', go); }
+    box.querySelector('form').addEventListener('submit', ev => {
+      ev.preventDefault(); const n = ev.target.utr.value.replace(/\D/g, ''), fine = n.length === 12 && !/^(\d)\1+$/.test(n) && !'01234567890123456789'.includes(n);
+      box.querySelector('[role=alert]').textContent = fine ? '' : 'यह नंबर सही नहीं है। पेमेंट की रसीद से 12 अंकों वाला UTR नंबर डालो।'; if (fine) location.href = 'shukriya.html?f=' + atob(S.self).split('').reverse().join('');
+    });
   }
 }
 if (SOON) {
