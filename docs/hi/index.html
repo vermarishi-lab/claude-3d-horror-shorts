@@ -29,7 +29,7 @@
 <h1>एक लाइन लिखो, <em>तैयार 3D हॉरर रील पाओ</em></h1>
 <p class="lead">यह Claude का एक skill है। कहानी, किरदार, आवाज़, चलते होंठ, कैप्शन, साउंड और कवर, सब यही बनाता है। यह वीडियो भी इसी से बना है।</p>
 <div class="row"><span class="buy" data-shop="pro"></span><a class="btn free" href="#free">मुफ़्त वाला लो</a><a class="btn quiet" href="#pro" data-closed>Pro पैक देखो</a></div>
-<p class="note" data-open hidden>Pro पैक: एक बार का पैसा, UPI या कार्ड से। पसंद न आए तो 14 दिन में पूरे पैसे वापस।</p>
+<p class="note" data-open hidden>Pro पैक: एक बार का पैसा, <span data-auto>UPI, कार्ड या नेट बैंकिंग से</span><span data-upi hidden>किसी भी UPI ऐप से</span>। पसंद न आए तो 14 दिन में पूरे पैसे वापस।</p>
 </div>
 <div>
 <video controls playsinline preload="none" poster="../media/poster-hi.jpg" width="720" height="1280"><source src="../media/namak-ki-lakeer.mp4" type="video/mp4"></video>
@@ -64,7 +64,19 @@
 <ul><li>Pro पैक की हर चीज़</li><li>क्लाइंट के लिए वीडियो बनाने की इजाज़त</li><li>पाँच लोगों तक एक ही लाइसेंस</li></ul>
 <div class="buy" data-shop="studio"><span class="btn off">जल्द शुरू होगा</span></div></div>
 </div>
-<p class="note" data-closed>पेमेंट अभी जोड़ा जा रहा है। चालू होते ही "जल्द शुरू होगा" की जगह ख़रीदने का बटन आ जाएगा। उससे पहले कोई पैसा नहीं लिया जाता।</p>
+<div class="upi" id="upi" data-upi hidden>
+<h3>UPI से ख़रीदने का तरीका</h3>
+<div class="row pick" role="group" aria-label="कौन सा पैक"><button type="button" data-plan="pro" aria-pressed="true">Pro ₹799</button><button type="button" data-plan="studio" aria-pressed="false">Studio ₹2,499</button></div>
+<div class="pay">
+<ol>
+<li><b><span data-amount>₹799</span> भेजो।</b> PhonePe, Google Pay, Paytm या किसी भी UPI ऐप में यह ID डालो:<div class="cmd"><code></code><button type="button" data-copy="कॉपी">कॉपी</button></div>ऐप में बेचने वाले का अपना नाम दिखेगा, दुकान का नहीं। यह सही है।</li>
+<li><b>Instagram पर मैसेज करो।</b> जिस Instagram से यहाँ आए हो, वहीं पेमेंट का स्क्रीनशॉट भेजो और <b data-word>PRO</b> लिखो। स्क्रीनशॉट में 12 अंकों का UTR नंबर दिखना चाहिए।</li>
+<li><b>लिंक पाओ।</b> पैसा पहुँचा देखकर डाउनलोड का लिंक उसी मैसेज में भेजा जाता है, ज़्यादा से ज़्यादा 24 घंटे में।</li>
+</ol>
+<figure><img width="232" height="232" alt=""><figcaption>कंप्यूटर पर हो तो यह QR फ़ोन से स्कैन करो, रकम अपने आप आ जाती है।</figcaption></figure>
+</div>
+</div>
+<p class="note" data-closed data-soon>पेमेंट अभी जोड़ा जा रहा है। चालू होते ही "जल्द शुरू होगा" की जगह ख़रीदने का बटन आ जाएगा। उससे पहले कोई पैसा नहीं लिया जाता।</p>
 <figure><div class="swipe"><img src="../media/pro.jpg" width="1830" height="680" loading="lazy" alt="Pro पैक के चेहरे: तीन लड़के, चोटी वाली लड़की, दो औरतें, औज़ार से बना बूढ़ा, स्कूल का कमरा, दीवार पर परछाईं, आटे में पैरों के निशान"></div><figcaption>Pro पैक से: कुछ किरदार, औज़ार से 12 सेकंड में बना एक चेहरा, स्कूल और लाइब्रेरी के दो शॉट्स।</figcaption></figure>
 <figure><div class="swipe"><img src="../media/cast.jpg" width="1570" height="910" loading="lazy" alt="मुफ़्त वाले आठ चेहरे: लड़का, लड़की, माँ, दादी, मुखिया, पुजारी, चुड़ैल, पिशाच"></div><figcaption>मुफ़्त वाले चेहरे। ये असली 3D हैं, AI की तस्वीरें नहीं, इसलिए हर शॉट में चेहरा वही रहता है।</figcaption></figure>
 </section>
@@ -77,7 +89,7 @@
 <li><h3>वीडियो डालो</h3><p>Claude पहले कहानी दिखाता है, फिर वीडियो, कवर, टाइटल और टैग बनाता है। अपलोड आप ख़ुद करते हो।</p></li>
 </ol>
 <h3 class="gap">Pro पैक लिया तो</h3>
-<p>पैसे देते ही डाउनलोड का लिंक खुलता है। उसे अपने WhatsApp या ईमेल पर भेज लो, कंप्यूटर पर ZIP खोलो और उसका एक फ़ोल्डर कॉपी करो। तरीका ZIP में हिंदी में लिखा है।</p>
+<p><span data-auto>पैसे देते ही डाउनलोड का लिंक खुलता है।</span><span data-upi hidden>डाउनलोड का लिंक आपको Instagram के मैसेज में मिलता है।</span> उसे अपने WhatsApp या ईमेल पर भेज लो, कंप्यूटर पर ZIP खोलो और उसका एक फ़ोल्डर कॉपी करो। तरीका ZIP में हिंदी में लिखा है।</p>
 </section>
 
 <section>
