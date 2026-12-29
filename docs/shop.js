@@ -6,7 +6,6 @@ if (box) {
   const pick = plan => {
     const r = [...box.querySelectorAll('input[name=plan]')].find(x => x.value === plan); if (!r) return; r.checked = true;
     box.querySelector('[data-amount]').textContent = r.dataset.rupees; for (const e of box.querySelectorAll('[data-only]')) e.hidden = e.dataset.only !== plan;
-    const q = box.querySelector('img'); q.src = `../media/upi-${plan}.svg`; q.alt = `${r.dataset.rupees} भेजने का UPI QR`;
   };
   box.addEventListener('change', e => { if (e.target.name === 'plan') pick(e.target.value); });
   document.addEventListener('click', e => { const a = e.target.closest('a[data-plan]'); if (a) pick(a.dataset.plan); });
