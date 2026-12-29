@@ -1,18 +1,18 @@
 // The shop: one paid pack. Paste the checkout links and the support address here as soon as the payment accounts are open.
-// india = page that takes rupees (UPI, cards), world = page that takes dollars. While nothing is open, the button on the English page says
+// india = page that takes rupees (UPI, cards), world = page that takes dollars (give it a price in "dollars" too). While nothing is open, the button on the English page says
 // "Tell me when it opens" and leads to a GitHub issue; on the Hindi page it says that buying starts soon.
 // upi = the seller's own UPI ID, for selling by hand while the rupee link is empty. A web page cannot see whether such a payment has arrived, so the
-// buyer sends the screenshot as a message and gets the download link as the answer. The QR code for it is media/upi-pro.svg.
+// buyer sends the screenshot and a Gmail address as a message, and the seller shares the file with that address on Google Drive. The QR code for it is media/upi-pro.svg.
 // self = lets the page open the download by itself after a 12-digit payment number was typed in. It believes every number. Empty = by hand.
 // from = nothing is sold before this moment; until then the button names the day. Empty = open now.
 // file = SHA-256 of the id of the pack's file. While it is empty nothing can be delivered, so the shop stays closed. The id itself never stands here: the payment service sends the buyer to hi/shukriya.html?f=<id>
 window.SHOP = window.SHOP || {
-  pro: { india: '', world: '', rupees: '₹799', dollars: '$15' },
+  pro: { india: '', world: '', rupees: '₹299', dollars: '' },
   upi: '41197976@ibl',
   self: '',
   from: '',
   email: '',
-  file: '13af4288065ffead12c0e09958a3be0089a725b4ac7ef885f801de92f678fad9',
+  file: 'c0b897527b15f4d8f8ac80e4710b9f761148c43057bf8b36bb9a625b06c17082',
 };
 
 const S = window.SHOP, P = S.pro, HI = document.documentElement.lang === 'hi', UPI = P.india ? '' : S.upi || '', READY = Boolean(UPI || P.india || P.world);
@@ -31,7 +31,7 @@ if (OPEN) {
   if (UPI && box) {
     box.querySelector('code').textContent = UPI; const q = box.querySelector('img'); q.src = '../media/upi-pro.svg'; q.alt = `${P.rupees} भेजने का UPI QR`;
     const bar = document.querySelector('.bar'); if (bar) new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(box);
-    if (location.hash === '#upi') { const go = () => box.scrollIntoView({ behavior: 'instant' }); go(); addEventListener('load', go); }
+    const aim = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (aim) { const go = () => aim.scrollIntoView({ behavior: 'instant' }); go(); addEventListener('load', go); } // the box has just moved everything below it
     box.querySelector('form').addEventListener('submit', ev => {
       ev.preventDefault(); const n = ev.target.utr.value.replace(/\D/g, ''), fine = n.length === 12 && !/^(\d)\1+$/.test(n) && !'01234567890123456789'.includes(n);
       box.querySelector('[role=alert]').textContent = fine ? '' : 'यह नंबर सही नहीं है। पेमेंट की रसीद से 12 अंकों वाला UTR नंबर डालो।'; if (fine) location.href = 'shukriya.html?f=' + atob(S.self).split('').reverse().join('');
